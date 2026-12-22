@@ -1,0 +1,8 @@
+# Страницы правятся по ходу приёмки, и браузер заказчика показывал старую
+# вёрстку даже после F5. Картинки, стили и скрипты подписаны версией в адресе,
+# поэтому их кэшировать можно, а HTML — нет.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>

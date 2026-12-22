@@ -1,0 +1,337 @@
+/* Разводящая страница каталога. Плитки разделов и блок запроса берём
+   с главной, своё здесь — вступление с крошками и текст под сеткой. */
+
+.lead {
+  /* Размер заголовка держим переменной: от него же считается, куда
+     встаёт кнопка рядом, когда заголовок переносится на две строки. */
+  --lead-title: clamp(1.6rem, 1rem + 1.8vw, 2.5rem);
+  --lead-lh: 1.05;
+  color: var(--ink);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.84), rgba(247, 248, 249, 0.92)),
+    url("../glavnaya/img/hero-bg.webp?v=2") center / cover no-repeat,
+    var(--paper);
+  border-bottom: 1px solid var(--steel-200);
+}
+
+.lead__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s4);
+  width: var(--shell);
+  margin: 0 auto;
+  padding: var(--s4) 0;
+}
+
+/* На ПК шапка зафиксирована поверх страницы, поэтому верхний отступ
+   отвоёвывает под неё место — иначе заголовок уходит под шапку. Сама
+   шапка с рядом разделов забирает 135px, поэтому добавка к ней
+   небольшая: иначе список позиций уезжает за первый экран. */
+@media (min-width: 68.01rem) {
+  .lead__inner { padding-top: calc(var(--header-h, 7rem) + var(--s3)); }
+}
+
+/* Крошки нужны не столько человеку, сколько поисковику: они держат
+   уровень вложенности, когда появятся разделы и карточки марок. */
+/* Рисунок изделия рядом с заголовком раздела. */
+.lead__art {
+  width: 15rem;
+  height: auto;
+  opacity: 0.9;
+}
+
+.map__item--sub .map__name { color: var(--signal); }
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--steel-400);
+}
+
+.crumbs__link {
+  color: var(--steel-600);
+  transition: color var(--speed);
+}
+
+.crumbs__link:hover { color: var(--signal); }
+
+.crumbs__current { color: var(--ink); }
+
+.lead__title {
+  max-width: 20ch;
+  margin-top: var(--s2);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: var(--lead-title);
+  line-height: var(--lead-lh);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* Запрос счёта стоит на одной строке с заголовком, справа: под
+   заголовком он добавлял подшапке высоту, а в строке над списком
+   спорил с ценами.
+
+   Кнопка держится первой строки заголовка, а не середины всего блока:
+   у длинного названия в две строки центр уезжает вниз и кнопка повисает
+   сбоку. Сдвиг считается из наших же величин — высота строки заголовка
+   минус высота кнопки пополам, — а не подбирается под гарнитуру. */
+.lead__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--s2) var(--s3);
+}
+
+/* Отступ от крошек держит сам блок: у заголовка он снят, иначе кнопка
+   рядом считалась бы от сдвинутой строки. */
+.lead__head { margin-top: var(--s2); }
+
+.lead__head .lead__title { margin-top: 0; }
+
+.lead__head .act {
+  margin-top: calc((var(--lead-title) * var(--lead-lh) - 2rem) / 2);
+}
+
+.lead__text {
+  max-width: 38rem;
+  margin-top: var(--s2);
+  color: var(--steel-600);
+}
+
+/* Раздел показывает марки таблицей: обозначение ищут глазами по столбцу,
+   а не разглядывают плитки. Колонки одинаковой ширины у всех страниц,
+   поэтому строки читаются как единый список. */
+.grades { background: var(--steel-50); }
+
+.grades__inner {
+  width: var(--shell);
+  margin: 0 auto;
+  padding: var(--s5) 0;
+}
+
+.grades__list {
+  margin-top: var(--s4);
+  background: var(--white);
+  border: 1px solid var(--steel-200);
+  border-radius: 5px;
+}
+
+.grades__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9rem 11rem 8rem;
+  align-items: baseline;
+  gap: var(--s2);
+  padding: 0.85rem var(--s3);
+  border-bottom: 1px solid var(--steel-200);
+  transition: background var(--speed);
+}
+
+.grades__row:last-child { border-bottom: 0; }
+a.grades__row:hover { background: var(--steel-50); }
+
+.grades__row--head {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--steel-600);
+  background: var(--steel-50);
+}
+
+/* Подраздел в общем списке помечен цветом: за ним не карточка, а ещё один список. */
+.grades__row--sub .grades__cell--name { color: var(--signal); }
+
+.grades__cell { font-size: 0.9rem; }
+
+.grades__cell--name {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--ink);
+}
+
+.grades__cell--num,
+.grades__cell--price {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--steel-600);
+}
+
+.grades__cell--stock {
+  justify-self: end;
+  font-size: 0.78rem;
+  color: var(--signal);
+}
+
+.about-catalog { background: var(--white); }
+
+.about-catalog__inner {
+  width: var(--shell);
+  margin: 0 auto;
+  padding: var(--s5) 0;
+}
+
+/* Текст под сеткой — для поиска и для тех, кто читает. В две колонки,
+   чтобы не растягиваться на всю ширину экрана нечитаемой строкой. */
+.about-catalog__text {
+  columns: 2;
+  column-gap: var(--s5);
+}
+
+.about-catalog__text p {
+  margin-bottom: var(--s3);
+  line-height: 1.65;
+  color: var(--steel-600);
+  break-inside: avoid;
+}
+
+.request__inner--single { grid-template-columns: minmax(0, 1fr) auto; }
+
+/* Рисунок изделия на телефоне только отодвигает список вниз: то же
+   изображение стоит в каждой строке каталога прямо под ним. */
+@media (max-width: 68rem) {
+  .lead__art { display: none; }
+
+  .lead__inner { padding: var(--s3) 0; }
+}
+
+@media (max-width: 64rem) {
+  .lead__inner { grid-template-columns: minmax(0, 1fr); }
+  .grades__row { grid-template-columns: minmax(0, 1fr) auto; }
+  .grades__row--head,
+  .grades__cell--price { display: none; }
+  .about-catalog__text { columns: 1; }
+}
+
+@media (max-width: 68rem) {
+  .request__inner--single { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 40rem) {
+
+}
+
+/* Служебные страницы: политика, карта сайта, 404. Один шаблон на три —
+   у них общее устройство: заголовок, вводная строка, дальше блоки. */
+.text { background: var(--white); }
+
+.text__inner {
+  width: var(--shell);
+  margin: 0 auto;
+  padding: var(--s5) 0;
+}
+
+.text__lead {
+  max-width: 46rem;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--steel-600);
+}
+
+.text__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s4);
+  margin-top: var(--s4);
+}
+
+.text__item + .text__item { margin-top: var(--s4); }
+.text__list .text__item + .text__item { margin-top: 0; }
+
+.text__title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.text__body {
+  max-width: 40rem;
+  margin: 0.6rem 0 0;
+  line-height: 1.6;
+  color: var(--steel-600);
+}
+
+.text__links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem var(--s3);
+  margin: var(--s2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.text__links a {
+  color: var(--steel-600);
+  transition: color var(--speed);
+}
+
+.text__links a:hover { color: var(--signal); }
+
+@media (max-width: 68rem) {
+  .text__list { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+  .text__list .text__item + .text__item { margin-top: 0; }
+  .text__links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 40rem) {
+  .text__links { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Текст раздела и описание марки. Идёт под списком, а не над ним:
+   человек пришёл за позицией, чтение — вторым делом. */
+.about { background: var(--white); }
+
+.about__inner {
+  width: var(--shell);
+  margin: 0 auto;
+  padding: var(--s5) 0;
+}
+
+.about__text {
+  max-width: 46rem;
+  margin-top: var(--s3);
+}
+
+.about__text--wide {
+  max-width: none;
+  margin-top: 0;
+  columns: 2;
+  column-gap: var(--s5);
+}
+
+.about__p {
+  margin: 0 0 var(--s2);
+  line-height: 1.65;
+  color: var(--steel-600);
+  break-inside: avoid;
+}
+
+.about__p:last-child { margin-bottom: 0; }
+
+.about__docs {
+  max-width: 46rem;
+  margin: var(--s3) 0 0;
+  padding-top: var(--s3);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--steel-400);
+  border-top: 1px solid var(--steel-200);
+}
+
+.about__link { color: var(--signal); transition: color var(--speed); }
+.about__link:hover { color: var(--signal-dark); }
+
+@media (max-width: 68rem) {
+  .about__text--wide { columns: 1; }
+}

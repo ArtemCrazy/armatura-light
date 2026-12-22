@@ -1,0 +1,128 @@
+/* Страница «Услуги». Направление местное и к поставкам отношения не
+   имеет, поэтому подача сдержаннее, чем на каталожных страницах. */
+
+.lead {
+  color: var(--ink);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.84), rgba(247, 248, 249, 0.92)),
+    url("../glavnaya/img/hero-bg.webp?v=2") center / cover no-repeat,
+    var(--paper);
+  border-bottom: 1px solid var(--steel-200);
+}
+
+.lead__inner {
+  width: var(--shell);
+  margin: 0 auto;
+  padding: var(--s5) 0;
+}
+
+/* На ПК шапка зафиксирована поверх страницы, поэтому верхний отступ
+   отвоёвывает под неё место — иначе заголовок уходит под шапку. */
+@media (min-width: 68.01rem) {
+  .lead__inner { padding-top: calc(var(--header-h, 7rem) + var(--s5)); }
+}
+
+.lead__eyebrow {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.lead__title {
+  max-width: 20ch;
+  margin-top: var(--s2);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 1rem + 2.6vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.lead__text {
+  max-width: 38rem;
+  margin-top: var(--s3);
+  color: var(--steel-600);
+}
+
+.services { background: var(--steel-50); }
+
+.services__inner {
+  width: var(--shell);
+  margin: 0 auto;
+  padding: var(--s5) 0;
+}
+
+/* Услуги перечислены, а не разложены плиткой: их две, и у каждой свой
+   объём текста — сетка равных ячеек тут только мешала бы. */
+.services__item {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) 20rem;
+  gap: var(--s4);
+  padding: var(--s4) 0;
+  border-top: 1px solid var(--steel-200);
+}
+
+.services__item:last-child { border-bottom: 1px solid var(--steel-200); }
+
+.services__num {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--steel-200);
+}
+
+.services__title {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+  line-height: 1.2;
+}
+
+.services__text {
+  max-width: 40rem;
+  margin-top: var(--s2);
+  line-height: 1.6;
+  color: var(--steel-600);
+}
+
+.services__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin-top: var(--s3);
+}
+
+.services__list li {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.82rem;
+  color: var(--steel-600);
+  background: var(--white);
+  border: 1px solid var(--steel-200);
+  border-radius: 999px;
+}
+
+.services__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--steel-200);
+  border-radius: 5px;
+}
+
+.request__inner--single { grid-template-columns: minmax(0, 1fr) auto; }
+
+@media (max-width: 64rem) {
+  .services__item { grid-template-columns: 3rem minmax(0, 1fr); }
+  .services__photo { grid-column: 1 / -1; }
+}
+
+@media (max-width: 68rem) {
+  .request__inner--single { grid-template-columns: minmax(0, 1fr); }
+}

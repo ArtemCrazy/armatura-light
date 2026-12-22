@@ -1,0 +1,20 @@
+.lead__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s4);
+}
+
+/* Рисунок раздела уменьшен: в прежнем размере он один задавал высоту
+   подшапки, и на невысоких экранах каталог начинался за сгибом. */
+.lead__art {
+  width: 9rem;
+  height: auto;
+  opacity: 1;
+  filter: drop-shadow(0 0.75rem 1.15rem rgba(16, 19, 22, 0.16));
+}
+
+@media (max-width: 64rem) {
+  .lead__inner { grid-template-columns: minmax(0, 1fr); }
+  .lead__art { width: 7rem; }
+}

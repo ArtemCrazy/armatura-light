@@ -1,0 +1,64 @@
+/* Страница цен. Своя только середина: подшапка и сводная таблица берут
+   стили каталога, чтобы обе страницы читались одинаково. */
+
+.how { background: var(--white); }
+
+.how__inner {
+  width: var(--shell);
+  margin: 0 auto;
+  padding: var(--s5) 0;
+}
+
+.how__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: var(--s4);
+  background: var(--steel-200);
+  border: 1px solid var(--steel-200);
+}
+
+.how__card {
+  padding: var(--s3);
+  background: var(--white);
+}
+
+/* Нумерация здесь не украшение: порядок пунктов — это порядок сделки,
+   сначала объём, потом отсрочка, потом отгрузка и документы. */
+.how__num {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--signal);
+}
+
+.how__title {
+  margin: 0.6rem 0 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.how__text {
+  margin: 0.5rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--steel-600);
+}
+
+.how__note {
+  max-width: 46rem;
+  margin: var(--s3) 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--steel-400);
+}
+
+@media (max-width: 68rem) {
+  .how__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 40rem) {
+  .how__list { grid-template-columns: minmax(0, 1fr); }
+}

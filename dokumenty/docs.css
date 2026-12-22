@@ -1,0 +1,171 @@
+/* Страница «Документы». Вступление общее с другими внутренними
+   страницами, своё здесь — таблица стандартов и полки под сертификаты. */
+
+.lead {
+  color: var(--ink);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.84), rgba(247, 248, 249, 0.92)),
+    url("../glavnaya/img/hero-bg.webp?v=2") center / cover no-repeat,
+    var(--paper);
+  border-bottom: 1px solid var(--steel-200);
+}
+
+.lead__inner {
+  width: var(--shell);
+  margin: 0 auto;
+  padding: var(--s5) 0;
+}
+
+/* На ПК шапка зафиксирована поверх страницы, поэтому верхний отступ
+   отвоёвывает под неё место — иначе заголовок уходит под шапку. */
+@media (min-width: 68.01rem) {
+  .lead__inner { padding-top: calc(var(--header-h, 7rem) + var(--s5)); }
+}
+
+.lead__eyebrow {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.lead__title {
+  max-width: 22ch;
+  margin-top: var(--s2);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 1rem + 2.6vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.lead__text {
+  max-width: 38rem;
+  margin-top: var(--s3);
+  color: var(--steel-600);
+}
+
+.std { background: var(--steel-50); }
+
+.std__inner,
+.kit__inner,
+.files__inner {
+  width: var(--shell);
+  margin: 0 auto;
+  padding: var(--s5) 0;
+}
+
+/* Строка стандарта — ссылка в раздел каталога: ГОСТ ищут вместе с
+   названием изделия, поэтому связь нужна в обе стороны. */
+.std__table {
+  margin-top: var(--s4);
+  border-top: 1px solid var(--steel-200);
+}
+
+.std__row {
+  display: grid;
+  grid-template-columns: 12rem 12rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--s2);
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--steel-200);
+  transition: color var(--speed);
+}
+
+.std__row:hover { color: var(--signal); }
+
+.std__section {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.std__code {
+  font-family: var(--mono);
+  font-size: 0.92rem;
+  color: var(--signal);
+}
+
+.std__name {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--steel-600);
+}
+
+.std__note,
+.files__note {
+  max-width: 46rem;
+  margin-top: var(--s3);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--steel-600);
+}
+
+.kit {
+  background: var(--white);
+  color: var(--ink);
+  border-top: 1px solid var(--steel-200);
+  border-bottom: 1px solid var(--steel-200);
+}
+
+.kit__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-top: var(--s4);
+  background: var(--steel-200);
+  border: 1px solid var(--steel-200);
+}
+
+.kit__item {
+  padding: var(--s3);
+  background: var(--paper);
+}
+
+.kit__title {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.kit__text {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--steel-600);
+}
+
+.files { background: var(--steel-50); }
+
+/* Полки под сканы сертификатов: файлов пока нет, но размер задан
+   заранее, чтобы вёрстка не переехала, когда они появятся. */
+.files__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s3);
+  margin-top: var(--s4);
+}
+
+.files__slot {
+  display: block;
+  aspect-ratio: 3 / 4;
+  background: var(--white);
+  border: 1px solid var(--steel-200);
+  border-radius: 5px;
+}
+
+.request__inner--single { grid-template-columns: minmax(0, 1fr) auto; }
+
+@media (max-width: 64rem) {
+  .std__row { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
+  .kit__list { grid-template-columns: 1fr; }
+  .files__list { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 68rem) {
+  .request__inner--single { grid-template-columns: minmax(0, 1fr); }
+}

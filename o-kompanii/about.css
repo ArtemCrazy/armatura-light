@@ -1,0 +1,144 @@
+/* Страница «О компании». Вступление и правовые блоки берём с контактов,
+   свои здесь только цифры, текст и галерея склада. */
+
+.lead {
+  color: var(--ink);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.84), rgba(247, 248, 249, 0.92)),
+    url("../glavnaya/img/hero-bg.webp?v=2") center / cover no-repeat,
+    var(--paper);
+  border-bottom: 1px solid var(--steel-200);
+}
+
+.lead__inner {
+  width: var(--shell);
+  margin: 0 auto;
+  padding: var(--s5) 0;
+}
+
+/* На ПК шапка зафиксирована поверх страницы, поэтому верхний отступ
+   отвоёвывает под неё место — иначе заголовок уходит под шапку. */
+@media (min-width: 68.01rem) {
+  .lead__inner { padding-top: calc(var(--header-h, 7rem) + var(--s5)); }
+}
+
+.lead__eyebrow {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.lead__title {
+  max-width: 22ch;
+  margin-top: var(--s2);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 1rem + 2.6vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.lead__text {
+  max-width: 38rem;
+  margin-top: var(--s3);
+  color: var(--steel-600);
+}
+
+.digits {
+  background: var(--white);
+  border-bottom: 1px solid var(--steel-200);
+}
+
+.digits__inner {
+  width: var(--shell);
+  margin: 0 auto;
+  padding: var(--s4) 0;
+}
+
+.digits__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s5);
+}
+
+.digits__item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  color: var(--steel-600);
+}
+
+.digits__value {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.digits__label { font-size: 0.85rem; }
+
+.story { background: var(--steel-50); }
+
+.story__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--s5);
+  width: var(--shell);
+  margin: 0 auto;
+  padding: var(--s5) 0;
+}
+
+.story__title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.story__text p {
+  max-width: 34rem;
+  margin-top: var(--s3);
+  line-height: 1.6;
+  color: var(--steel-600);
+}
+
+/* Живые фотографии склада владелец добавит позже. Слоты держат размер
+   заранее, чтобы вёрстка не переезжала, когда снимки появятся. */
+.story__gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s2);
+  align-content: start;
+}
+
+.story__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--steel-200);
+  border-radius: 5px;
+}
+
+.story__photo--wide {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+
+.request__inner--single { grid-template-columns: minmax(0, 1fr) auto; }
+
+@media (max-width: 64rem) {
+  .story__inner { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 68rem) {
+  .request__inner--single { grid-template-columns: minmax(0, 1fr); }
+}

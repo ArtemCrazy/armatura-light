@@ -1,0 +1,481 @@
+/* Карточка марки. Главный блок страницы — таблица типоразмеров:
+   человек приходит сюда с готовым диаметром и ищет строку, а не текст. */
+
+.lead {
+  color: var(--ink);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.84), rgba(247, 248, 249, 0.92)),
+    url("../glavnaya/img/hero-bg.webp?v=2") center / cover no-repeat,
+    var(--paper);
+  border-bottom: 1px solid var(--steel-200);
+}
+
+.lead__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s4);
+  width: var(--shell);
+  margin: 0 auto;
+  padding: var(--s4) 0;
+}
+
+@media (min-width: 68.01rem) {
+  .lead__inner { padding-top: calc(var(--header-h, 7rem) + var(--s3)); }
+}
+
+.lead__art {
+  width: 9rem;
+  height: auto;
+  opacity: 0.9;
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--steel-400);
+}
+
+.crumbs__link { color: var(--steel-600); transition: color var(--speed); }
+.crumbs__link:hover { color: var(--signal); }
+.crumbs__current { color: var(--ink); }
+
+.lead__title {
+  max-width: 20ch;
+  margin-top: var(--s3);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 1rem + 2.6vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.lead__text {
+  max-width: 40rem;
+  margin-top: var(--s3);
+  color: var(--steel-600);
+}
+
+.lead__stock {
+  margin-top: var(--s3);
+  font-size: 0.85rem;
+  color: var(--signal);
+}
+
+.lead__actions { margin-top: var(--s2); }
+
+.lead__mail {
+  font-family: var(--mono);
+  font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.4rem);
+  color: var(--ink);
+  transition: color var(--speed);
+}
+
+a.lead__mail:hover { color: var(--signal); }
+
+/* Верх карточки: слева изображение, справа то, ради чего сюда пришли —
+   диаметр, цена и способ запросить счёт. Артикулов, остатков в штуках
+   и фотографий по позициям у нас нет, поэтому их здесь и не изображаем. */
+.buy { background: var(--white); }
+
+.buy__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s5);
+  width: var(--shell);
+  margin: 0 auto;
+  padding: var(--s4) 0 var(--s5);
+}
+
+.buy__art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  padding: var(--s4);
+  background: var(--paper);
+  border: 1px solid var(--steel-200);
+  border-radius: 5px;
+}
+
+.buy__pic {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.buy__facts {
+  border-top: 1px solid var(--steel-200);
+}
+
+.buy__row {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: var(--s2);
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--steel-200);
+}
+
+.buy__key { font-size: 0.85rem; color: var(--steel-600); }
+
+.buy__val {
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.buy__link { color: var(--signal); transition: color var(--speed); }
+.buy__link:hover { color: var(--signal-dark); }
+
+.buy__sizes { margin-top: var(--s3); }
+
+.buy__label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--steel-600);
+}
+
+.buy__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.pick-dn {
+  padding: 0.35rem 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--steel-600);
+  background: var(--white);
+  border: 1px solid var(--steel-200);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: color var(--speed), background var(--speed), border-color var(--speed);
+}
+
+.pick-dn:hover { color: var(--ink); border-color: var(--steel-400); }
+
+.pick-dn--on {
+  color: var(--white);
+  background: var(--ink-soft);
+  border-color: var(--ink-soft);
+}
+
+/* Цена и кнопки собраны в одну рамку: порознь они висели в пустоте
+   правой колонки и не читались как то, ради чего сюда пришли. */
+.buy__order {
+  margin-top: var(--s3);
+  padding: var(--s3);
+  background: var(--steel-50);
+  border: 1px solid var(--steel-200);
+  border-radius: 5px;
+}
+
+.buy__price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.6rem var(--s2);
+}
+
+.buy__sum {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.buy__note {
+  font-size: 0.78rem;
+  color: var(--steel-400);
+}
+
+.buy__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: var(--s2);
+}
+
+/* Соседние марки раздела: с карточки чаще уходят не назад в список,
+   а к близкому исполнению. */
+.kin { background: var(--white); }
+
+.kin__inner {
+  width: var(--shell);
+  margin: 0 auto;
+  padding: 0 0 var(--s5);
+}
+
+.kin__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+
+.kin__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s2);
+  padding: 0.8rem var(--s2);
+  background: var(--white);
+  border: 1px solid var(--steel-200);
+  border-radius: 5px;
+  transition: border-color var(--speed);
+}
+
+.kin__item:hover { border-color: var(--steel-400); }
+
+.kin__pic {
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.kin__name {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+@media (max-width: 68rem) {
+  .buy__inner { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+  .buy__art { padding: var(--s3); }
+  .buy__pic { max-width: 14rem; }
+  .kin__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 40rem) {
+  .buy__row { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+  .kin__list { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Печать: с бумаги уходит всё, кроме сути — что за марка и её размеры. */
+@media print {
+  .header, .buy__acts, .kin, .request, .footer, .bot, .loader, .sizes__cell--action,
+  .sizes__head:last-child, .sizes__note { display: none; }
+  .lead { color: var(--ink); background: none; }
+  .lead__title { color: var(--ink); }
+  .lead__inner, .buy__inner, .sizes__inner { width: 100%; padding: 0; }
+  .buy__inner { grid-template-columns: minmax(0, 1fr); }
+  .buy__art { display: none; }
+  .sizes { background: none; }
+  .sizes__row { break-inside: avoid; }
+}
+
+.sizes { background: var(--steel-50); }
+
+.sizes__inner,
+.specs__inner {
+  width: var(--shell);
+  margin: 0 auto;
+  padding: var(--s5) 0;
+}
+
+/* На узких экранах таблица прокручивается внутри своего контейнера,
+   а не растягивает страницу: по ТЗ она обязана читаться на 375 без
+   увеличения пальцами. */
+.sizes__scroll {
+  margin-top: var(--s4);
+  overflow-x: auto;
+  background: var(--white);
+  border: 1px solid var(--steel-200);
+  border-radius: 5px;
+}
+
+.sizes__table {
+  width: 100%;
+  min-width: 44rem;
+  border-collapse: collapse;
+}
+
+.sizes__head {
+  padding: 0.9rem var(--s3);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--steel-600);
+  background: var(--steel-50);
+  border-bottom: 1px solid var(--steel-200);
+}
+
+.sizes__head--sort { cursor: pointer; }
+
+.sizes__head--sort::after {
+  content: "↑";
+  margin-left: 0.4rem;
+  opacity: 0.35;
+}
+
+.sizes__head--active { color: var(--ink); }
+.sizes__head--active::after { opacity: 1; }
+.sizes__head--desc::after { content: "↓"; }
+
+.sizes__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.sizes__row { border-bottom: 1px solid var(--steel-200); }
+.sizes__row:last-child { border-bottom: 0; }
+.sizes__row:hover { background: var(--steel-50); }
+
+.sizes__cell {
+  padding: 0.8rem var(--s3);
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+
+.sizes__cell--name { font-family: var(--mono); color: var(--ink); }
+
+.sizes__cell--num {
+  font-family: var(--mono);
+  color: var(--ink);
+}
+
+.sizes__cell--origin { color: var(--steel-600); }
+
+/* Цена — второй по важности элемент строки после диаметра. */
+.sizes__cell--price {
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.sizes__cell--action { text-align: right; }
+
+.sizes__order {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  color: var(--signal);
+  border: 1px solid var(--steel-200);
+  border-radius: 999px;
+  transition: color var(--speed), border-color var(--speed);
+}
+
+.sizes__order:hover { color: var(--white); background: var(--signal); border-color: var(--signal); }
+
+.sizes__note {
+  max-width: 46rem;
+  margin-top: var(--s3);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--steel-600);
+}
+
+.specs { background: var(--white); }
+
+.specs__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--s5);
+  margin-top: var(--s4);
+}
+
+.specs__row {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: var(--s2);
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--steel-200);
+}
+
+.specs__key { font-size: 0.88rem; color: var(--steel-600); }
+.specs__value { font-size: 0.95rem; color: var(--ink); }
+
+.about-catalog { background: var(--steel-50); }
+
+.about-catalog__inner {
+  width: var(--shell);
+  margin: 0 auto;
+  padding: var(--s5) 0;
+}
+
+.about-catalog__text { columns: 2; column-gap: var(--s5); }
+
+.about-catalog__text p {
+  margin-bottom: var(--s3);
+  line-height: 1.65;
+  color: var(--steel-600);
+  break-inside: avoid;
+}
+
+.about-catalog__link {
+  color: var(--signal);
+  border-bottom: 1px solid var(--signal);
+}
+
+.request__inner--single { grid-template-columns: minmax(0, 1fr) auto; }
+
+@media (max-width: 64rem) {
+  .lead__inner { grid-template-columns: minmax(0, 1fr); }
+  .lead__art { width: 7rem; }
+  .specs__list { grid-template-columns: minmax(0, 1fr); }
+  .specs__row { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  .about-catalog__text { columns: 1; }
+}
+
+@media (max-width: 68rem) {
+  .request__inner--single { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Описание марки под таблицей типоразмеров: текст перенесён с прежнего
+   сайта, читают его после того, как нашли нужную строку. */
+.about { background: var(--white); }
+
+.about__inner {
+  width: var(--shell);
+  margin: 0 auto;
+  padding: var(--s5) 0;
+}
+
+.about__text {
+  max-width: 46rem;
+  margin-top: var(--s3);
+}
+
+.about__p {
+  margin: 0 0 var(--s2);
+  line-height: 1.65;
+  color: var(--steel-600);
+}
+
+.about__p:last-child { margin-bottom: 0; }
+
+.about__docs {
+  max-width: 46rem;
+  margin: var(--s3) 0 0;
+  padding-top: var(--s3);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--steel-400);
+  border-top: 1px solid var(--steel-200);
+}
+
+.about__link { color: var(--signal); transition: color var(--speed); }
+.about__link:hover { color: var(--signal-dark); }

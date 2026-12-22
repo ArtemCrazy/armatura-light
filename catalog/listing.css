@@ -1,0 +1,772 @@
+/* Раздел каталога как рабочий список позиций: слева отборы, справа строки.
+   Товар здесь — типоразмер, а не марка: снабженец ищет «Ду 100 Ру 16»,
+   и именно это должно фильтроваться. Марка остаётся ссылкой в строке. */
+
+.pick {
+  background: var(--white);
+  border-bottom: 1px solid var(--steel-200);
+}
+
+.pick__inner {
+  width: var(--shell);
+  margin: 0 auto;
+  padding: 0.875rem 0;
+}
+
+.pick__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.pick__row + .pick__row { margin-top: 0.75rem; }
+
+.pick__label {
+  width: 9rem;
+  flex: none;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--steel-600);
+}
+
+/* Подразделы ссылками, а не кнопками отбора: их обходит поисковик,
+   и у каждого свой адрес с заголовком под конкретный запрос. */
+.pick__link {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+  color: var(--steel-600);
+  background: var(--white);
+  border: 1px solid var(--steel-200);
+  border-radius: 3px;
+  transition: color var(--speed), border-color var(--speed);
+}
+
+.pick__link:hover { color: var(--ink); border-color: var(--steel-400); }
+
+.pick__link--current {
+  color: var(--white);
+  background: var(--ink-soft);
+  border-color: var(--ink-soft);
+}
+
+.pick__count {
+  margin-left: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--steel-400);
+}
+
+.pick__link--current .pick__count { color: var(--white-60); }
+
+.stock { background: var(--steel-50); }
+
+.stock__inner {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s4);
+  width: var(--shell);
+  margin: 0 auto;
+  padding: var(--s5) 0;
+}
+
+.facets {
+  position: sticky;
+  top: calc(var(--header-h, 7rem) + var(--s2));
+  padding: var(--s2) var(--s3) var(--s3);
+  background: var(--white);
+  border: 1px solid var(--steel-200);
+  border-radius: 5px;
+}
+
+.facets__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--steel-200);
+}
+
+.facets__title {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--steel-600);
+}
+
+.facets__reset {
+  padding: 0;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--signal);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color var(--speed);
+}
+
+.facets__reset:hover { color: var(--signal-dark); }
+.facets__reset[hidden] { display: none; }
+
+.facet { border-bottom: 1px dashed var(--steel-200); }
+.facet:last-child { border-bottom: 0; }
+
+.facet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.85rem 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Знак раскрытия рисуем геометрией: два отрезка, вертикальный прячем
+   у раскрытого блока. Символом шрифта минус и плюс не совпали бы по весу. */
+.facet__sign {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  flex: none;
+}
+
+.facet__sign::before,
+.facet__sign::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: var(--steel-600);
+}
+
+.facet__sign::after {
+  inset: 0 50% auto;
+  width: 1px;
+  height: 100%;
+  transition: opacity var(--speed);
+}
+
+.facet__head[aria-expanded="true"] .facet__sign::after { opacity: 0; }
+
+.facet__body { padding-bottom: 0.85rem; }
+.facet__body[hidden] { display: none; }
+
+/* Длинные списки (марка, диаметр) скроллятся внутри себя, чтобы колонка
+   фильтров не уезжала за экран. Ползунок свой: системный шире самой
+   строки списка и в Windows висит поверх текста. */
+.facet__body--tall {
+  max-height: 13rem;
+  padding-right: 0.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--steel-200) transparent;
+}
+
+.facet__body--tall::-webkit-scrollbar { width: 6px; }
+.facet__body--tall::-webkit-scrollbar-track { background: transparent; }
+
+.facet__body--tall::-webkit-scrollbar-thumb {
+  background: var(--steel-200);
+  border-radius: 3px;
+}
+
+.facet__body--tall:hover::-webkit-scrollbar-thumb { background: var(--steel-400); }
+
+/* Поиск по марке: их в разделе до сорока, листать дольше, чем набрать. */
+.facet__find {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--steel-200);
+  border-radius: 3px;
+  transition: border-color var(--speed);
+}
+
+.facet__find::placeholder { color: var(--steel-400); }
+.facet__find:hover { border-color: var(--steel-400); }
+.facet__find:focus-visible { outline: none; border-color: var(--signal); }
+
+.opt[hidden] { display: none; }
+
+.facet__none {
+  padding: 0.4rem 0;
+  font-size: 0.8rem;
+  color: var(--steel-400);
+}
+
+.facet__none[hidden] { display: none; }
+
+.facet__body--grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.22rem 0;
+  font-size: 0.85rem;
+  color: var(--steel-600);
+  cursor: pointer;
+  transition: color var(--speed);
+}
+
+.opt:hover { color: var(--ink); }
+
+.opt__box {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--signal);
+}
+
+.opt__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.opt__count {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--steel-400);
+}
+
+/* Диаметры и давления — короткие числа, им хватает плитки в три колонки. */
+.opt--tile {
+  justify-content: center;
+  padding: 0.3rem 0.2rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  border: 1px solid var(--steel-200);
+  border-radius: 3px;
+}
+
+.opt--tile .opt__box { display: none; }
+.opt--tile:hover { border-color: var(--steel-400); }
+
+.opt--tile.is-on {
+  color: var(--white);
+  background: var(--ink-soft);
+  border-color: var(--ink-soft);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding-bottom: var(--s2);
+  border-bottom: 1px solid var(--steel-200);
+}
+
+/* Высота строки — единица у всех соседей по строке: иначе бокс каждого
+   выше своих чернил на свою величину, и выровненные по боксу элементы
+   зрительно прыгают. */
+.bar__count {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+  gap: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--steel-600);
+}
+
+.bar__count b {
+  font-family: var(--display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.bar__sort {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--steel-600);
+}
+
+/* Свой вид вместо системного: у родного селекта стрелка прижата
+   к краю и рисуется шрифтом системы. Здесь она нарисована геометрией
+   и отбита от края. Раскрытый список остаётся системным — его вид
+   браузеру не отдать. */
+.bar__select {
+  appearance: none;
+  padding: 0.4rem 2rem 0.4rem 0.7rem;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--ink);
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235d6b75' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.65rem center;
+  background-size: 10px 6px;
+  border: 1px solid var(--steel-200);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: border-color var(--speed);
+}
+
+.bar__select:hover { border-color: var(--steel-400); }
+
+.bar__select:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; }
+
+.bar__main,
+.bar__side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+}
+
+/* Печать и запрос счёта стоят слева, у счётчика: справа их теснили
+   сортировка и переключатель вида, а сплошная заливка на кнопке
+   перетягивала внимание с самого списка. */
+.bar__main { gap: var(--s3); }
+
+/* Список или плитка: у одних позиция ищется глазами по колонке цен,
+   другим нужнее картинка. Значки — геометрия, не шрифт. */
+.views {
+  display: flex;
+  gap: 2px;
+}
+
+.view {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--steel-400);
+  background: var(--white);
+  border: 1px solid var(--steel-200);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: color var(--speed), border-color var(--speed), background var(--speed);
+}
+
+.view:hover { color: var(--ink); border-color: var(--steel-400); }
+
+.view[aria-pressed="true"] {
+  color: var(--white);
+  background: var(--ink-soft);
+  border-color: var(--ink-soft);
+}
+
+.view__icon {
+  display: block;
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.goods {
+  margin-top: var(--s3);
+  background: var(--white);
+  border: 1px solid var(--steel-200);
+  border-radius: 5px;
+}
+
+.good {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) 10rem 7.5rem 10rem;
+  align-items: center;
+  gap: var(--s2);
+  padding: 0.7rem var(--s3);
+  border-bottom: 1px solid var(--steel-200);
+}
+
+.good:last-child { border-bottom: 0; }
+.good[hidden] { display: none; }
+
+/* Плашка под рисунком: без неё чертёж висит в пустоте и строка
+   рассыпается на несвязанные куски. */
+.good__art {
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0.3rem;
+  object-fit: contain;
+  background: var(--steel-50);
+  border: 1px solid var(--steel-200);
+  border-radius: 3px;
+}
+
+.good__name-col { min-width: 0; }
+
+.good__nums {
+  display: flex;
+  gap: var(--s2);
+}
+
+.good__name {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.3;
+  color: var(--ink);
+  transition: color var(--speed);
+}
+
+a.good__name:hover { color: var(--signal); }
+
+/* Обозначение марки — то, чем позицию называют в заявке. Моноширинный
+   набор держит колонку кодов ровной, её просматривают глазами сверху вниз. */
+.good__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--steel-400);
+}
+
+.good__code { color: var(--steel-600); }
+.good__sep { color: var(--steel-200); }
+
+.good__num {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--steel-600);
+}
+
+.good__num b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.good__price {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-align: right;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.good__price--ask {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--steel-400);
+}
+
+/* Кнопка в каждой строке: сплошная заливка триста раз подряд перебивает
+   и цену, и название, поэтому здесь контур, а заливка приходит на наведении. */
+.good__order {
+  padding: 0.5rem 0.7rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--ink);
+  border: 1px solid var(--steel-400);
+  border-radius: 3px;
+  transition: color var(--speed), background var(--speed), border-color var(--speed);
+}
+
+.good__order:hover {
+  color: var(--white);
+  background: var(--ink-soft);
+  border-color: var(--ink-soft);
+}
+
+/* Пусто — не тупик: подсказываем, что снять, и даём написать письмом. */
+/* В плитке карточки стоят порознь: своя рамка, свой белый фон и зазор
+   между ними. Приём списка — один пиксель фона сетки вместо границ —
+   здесь давал сплошное серое поле. */
+.goods--grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s2);
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.goods--grid .good {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "art art"
+    "name name"
+    "nums nums"
+    "price order";
+  align-content: start;
+  gap: 0.7rem var(--s2);
+  padding: var(--s3);
+  background: var(--white);
+  border: 1px solid var(--steel-200);
+  border-radius: 5px;
+  transition: border-color var(--speed);
+}
+
+.goods--grid .good:hover { border-color: var(--steel-400); }
+
+/* Рисунок стоит вертикально: изделие вытянуто вдоль оси, и в лежачем
+   окне оно ужималось до полоски. */
+.goods--grid .good__art {
+  grid-area: art;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 6;
+  padding: var(--s3);
+  background: var(--paper);
+  border: 0;
+}
+
+/* Обозначение поднимается над названием — по нему позицию и узнают. */
+.goods--grid .good__name-col {
+  grid-area: name;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.3rem;
+}
+
+.goods--grid .good__meta { margin-top: 0; }
+
+.goods--grid .good__name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  min-height: 2.6em;
+  overflow: hidden;
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.goods--grid .good__nums {
+  grid-area: nums;
+  gap: var(--s3);
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--steel-200);
+}
+
+.goods--grid .good__price {
+  grid-area: price;
+  align-self: center;
+  text-align: left;
+}
+
+.goods--grid .good__order { grid-area: order; justify-self: end; }
+
+/* Врезка внутри списка: заявку оставляют по дороге, а не дойдя до низа
+   страницы. Скрипт ставит её после шестой видимой позиции — на первом
+   экране, но уже после того, как человек увидел, что тут есть. */
+.promo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s3);
+  padding: var(--s3);
+  color: var(--ink);
+  background: var(--paper);
+  border-left: 3px solid var(--signal);
+  border-bottom: 1px solid var(--steel-200);
+}
+
+.promo__title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.promo__note {
+  max-width: 42ch;
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--steel-600);
+}
+
+.goods--grid .promo {
+  grid-column: 1 / -1;
+  border: 1px solid var(--steel-200);
+  border-left: 3px solid var(--signal);
+  border-radius: 5px;
+}
+
+.blank {
+  padding: var(--s4) var(--s3);
+  text-align: center;
+}
+
+.blank[hidden] { display: none; }
+
+.blank__title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+
+.blank__text {
+  max-width: 34rem;
+  margin: 0.5rem auto 0;
+  font-size: 0.9rem;
+  color: var(--steel-600);
+}
+
+/* Показываем первую сотню, остальное по кнопке: три сотни строк сразу
+   не читают, а вёрстку они утяжеляют. */
+.more {
+  display: block;
+  width: 100%;
+  margin-top: var(--s3);
+  padding: 0.8rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--steel-200);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: border-color var(--speed), color var(--speed);
+}
+
+.more:hover { border-color: var(--ink); }
+.more[hidden] { display: none; }
+
+/* Кнопка «Фильтр» нужна только там, где фильтр свёрнут, — на ПК он
+   стоит сбоку и открыт всегда. */
+.bar__facets { display: none; }
+
+@media (max-width: 68rem) {
+  /* Фильтр на телефоне занял бы весь первый экран, поэтому он свёрнут:
+     сначала список позиций, отбор — по кнопке в строке над ним. */
+  .stock__inner { grid-template-columns: minmax(0, 1fr); padding: var(--s3) 0 var(--s4); }
+  /* Фильтр в разметке идёт первым — так он читается до списка, а на ПК
+     стоит слева. Здесь он раскрывается по кнопке и должен вставать прямо
+     под ней: иначе кнопка уезжает вниз в момент нажатия. Правая колонка
+     на время раскрывается (display: contents), чтобы строка, фильтр и
+     список встали в один столбец и порядок можно было задать. */
+  .facets { position: static; display: none; order: 1; }
+  .stock--facets .facets { display: block; }
+
+  .stock__main { display: contents; }
+
+  .bar { order: 0; }
+  .goods { order: 2; }
+  .more { order: 3; }
+
+  .bar__facets { display: inline-flex; }
+
+  .bar__facets[aria-expanded="true"] {
+    color: var(--white);
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  .facet__body--grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .pick__label { width: 100%; }
+}
+
+@media (max-width: 52rem) {
+  .good {
+    grid-template-columns: 3rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      "art name name"
+      "art nums price"
+      "art order order";
+    row-gap: 0.5rem;
+  }
+
+  .good__art { grid-area: art; width: 3rem; height: 3rem; align-self: start; }
+  .good__name-col { grid-area: name; }
+  .good__nums { grid-area: nums; display: flex; gap: var(--s2); }
+  .good__price { grid-area: price; }
+  .good__order { grid-area: order; }
+  .facet__body--grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  /* Строка над списком: печать с телефона не нужна, подпись «Сортировка»
+     повторяет значение в самом поле. Остаются две пары — счётчик с
+     фильтром и сортировка с видом; каждая занимает свою строку целиком
+     и разводится по краям, поэтому оба ряда одинаковой ширины. */
+  .bar { gap: var(--s2); }
+
+  .bar__print,
+  .bar__sort-label { display: none; }
+
+  .bar__main,
+  .bar__side {
+    flex: 1 0 100%;
+    justify-content: space-between;
+    gap: var(--s2);
+  }
+
+  /* Плитка: в узкой карточке цена и кнопка рядом не помещаются ни при
+     каком кегле — ставим их друг под друга. */
+  .goods--grid .good {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "art"
+      "name"
+      "nums"
+      "price"
+      "order";
+    gap: 0.6rem;
+    padding: var(--s2);
+  }
+
+  .goods--grid .good__art { padding: var(--s2); }
+
+  .goods--grid .good__order { justify-self: stretch; text-align: center; }
+}
+
+/* На телефоне третья колонка сжимает карточку до 120 px, и из неё
+   вылезает и название, и кнопка. */
+@media (max-width: 40rem) {
+  .goods--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Печать: на бумаге нужен список позиций, а не шапка, фильтр и подвал. */
+@media print {
+  .header, .pick, .facets, .bar__side, .more, .request, .footer, .bot, .loader,
+  .promo { display: none; }
+  .lead { color: var(--ink); background: none; }
+  .lead__art { display: none; }
+  .lead__title { color: var(--ink); }
+  .lead__inner, .stock__inner { width: 100%; padding: 0; }
+  .stock { background: none; }
+  .stock__inner { grid-template-columns: minmax(0, 1fr); }
+  .good[hidden] { display: none; }
+  .good { break-inside: avoid; }
+  .good__order { display: none; }
+}
